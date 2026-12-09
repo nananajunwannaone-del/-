@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>摄影蒙太奇的跨国传播｜专题知识库建设报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efeee9;color:#253039;font:16px/1.75 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}main{max-width:920px;margin:30px auto;padding:45px 56px;background:white}header{border-bottom:3px solid #375a65;padding-bottom:20px}h1{font-size:32px;line-height:1.35;margin:8px 0}h2{color:#375a65;border-bottom:1px solid #c7d4d6;padding-bottom:6px;margin-top:34px}h3{font-size:17px}p{margin:8px 0 13px}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{border:1px solid #d4dddd;padding:8px 11px;text-align:left;vertical-align:top}th{background:#e5eef0}figure{margin:16px 0;break-inside:avoid}svg{display:block;width:100%;height:auto;background:#f4f7f7;border:1px solid #d4dddd}figcaption,.source{font-size:13px;color:#46545b}a{color:#315968}@page{size:A4;margin:16mm}@media print{body{background:white;font-size:11pt}main{margin:0;padding:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}th,svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}@media(max-width:640px){main{margin:0;padding:22px}}
+</style>
+<main>
+<header><div>设计史论专题知识库建设报告</div><h1>1930年代德国与西班牙政治海报中的摄影蒙太奇传播</h1><p>以约翰·哈特菲尔德与何塞普·雷诺为例</p></header>
+<section>
+<h2>1. 文献来源与数量</h2>
+<p>专题追问德国政治图像中的摄影蒙太奇怎样进入西班牙海报设计，以及这一影响能否通过作品归属与出版活动追溯。时间重心为1930年代，涉及前史的材料仅用于解释传播背景。</p>
+<table><thead><tr><th>材料类别</th><th>出处及数量</th><th>纳入边界</th></tr></thead><tbody>
+<tr><td>二手设计史著作</td><td>维克多·马格林《世界设计史》中译本，1部2卷。登记45个来源单元，其中第一卷19章和5个附属单元，第二卷18章和3个附属单元。</td><td>按章保留PDF原件与带行号的Markdown转写。45个登记单元共享著作ID和来源组。</td></tr>
+<tr><td>专题核心取材</td><td>第二卷第21、24、29章，共3个章级来源单元。</td><td>第21章用于作品归属，第24章用于影响、海报与编辑活动，第29章用于核对设计手法的传播。</td></tr>
+<tr><td>图像著录</td><td>专题使用2处书内作品著录。第21章 L2524–L2525与第24章 L3768–L3773。</td><td>仅凭图像相似、题材或版面并置，不能判定影响。图注用于核对作品身份和归属。</td></tr>
+<tr><td>独立一手史料及学术数据库</td><td>登记中可确认的独立纳入来源为0。</td><td>书内史料转引、馆藏署名与参考书目保留出处。书目中的作品或作者需有实质设计史证据才能进入专题图。</td></tr>
+</tbody></table>
+<p>纳入内容围绕作品设计、技法、创作归属和传播活动。只承担艺术题材、致谢、参考书目或一般政治背景作用的条目保留在原始转写或提及记录中。与图像生产、媒介传播无直接关联的泛设计和纯视觉材料排除在专题图之外。</p>
+<p class="source">统计依据为 <code>02-sources/registry.yml</code> 与上述章节的 <code>full.md</code>。图注计数包含在著作单元内。</p>
+</section>
+<section>
+<h2>2. 制作流程</h2>
+<table><thead><tr><th>环节</th><th>实际工作与分工</th></tr></thead><tbody>
+<tr><td>来源登记</td><td>以分章PDF和转写文本为输入，登记来源ID、文件路径、著作分组及文件哈希。用 source verify 标出疑似截断与转写异常。</td></tr>
+<tr><td>知识抽取与消歧</td><td>PowerShell 挂接 Codex CLI，按章节和行段生成 JSON 草稿。可核实的运行日志记录模型 gpt-6.2-sol、推理档位 none。AI核对已有卡片和出处，区分新建、补充、待决与仅提及记录。</td></tr>
+<tr><td>关系及证据</td><td>AI依据关系词表判断方向与端点，逐条附引文和行号。字面支持不足的关系进入待决池。</td></tr>
+<tr><td>校验与纠偏</td><td>Python执行 dry-run，检查字段格式、同名对象、证据定位及关系重复。例如第29章校验发现影响关系已存在，随后保留原陈述，追加第29章证据并重跑校验。</td></tr>
+<tr><td>正式入库与迭代</td><td>校验通过后执行 apply --fix-status，更新卡片、批次记录、关系图谱与预览。批处理可从待处理章节恢复，并复用已有草稿。</td></tr>
+</tbody></table>
+<p>项目使用者确定处理范围，查看运行反馈并启动或续跑。AI负责语义抽取、原件对照和错误诊断。脚本负责可重复的格式、证据一致性与写入检查。人工抽检的实际记录见第4节。</p>
+</section>
+<section>
+<h2>3. 知识标准与分类体系</h2>
+<p>一个知识元对应一个可区分的设计史对象。准入判断核对四项内容，即是否有实质陈述、能否作为关系端点、能否与现有对象区分、是否承担有意义的来源角色。仅提及或身份待定者留在提及或待决池。同一对象的新证据补入原卡，消歧时对照题名、别名、时间、身份与标识。</p>
+<p>卡片含稳定ID、中文名和英文名、类型、子类型、描述和结构化属性。陈述记录来源ID、原文行段、逐字引文、支持范围及判读结论。关系独立记录主体、谓词、客体、陈述、引用和证据。同一著作跨章节不可重复计算为独立来源。</p>
+<table><thead><tr><th>实际采用的专题谓词</th><th>方向及准入</th></tr></thead><tbody>
+<tr><td>影响 influenced</td><td>影响者 → 受影响者。依据正文对影响的明确记述。</td></tr>
+<tr><td>创作 created、设计 designed</td><td>创作者或设计者 → 作品。正文或图注须明确作品归属。</td></tr>
+<tr><td>编辑 edited</td><td>编辑者 → 出版物。原文须明确编辑活动或身份。</td></tr>
+</tbody></table>
+<p>全库15类实体包括人物、作品、机构、出版物、事件、术语、建筑、文化、概念、地点、政治实体、程序、档案、文明和家族。正式边实际使用38种谓词。专题核心子图保留人物、作品、出版物3类实体。</p>
+</section>
+<section>
+<h2>4. 成果描述与有效性评估</h2>
+<table><thead><tr><th>统计范围</th><th>知识元</th><th>正式关系</th><th>补充说明</th></tr></thead><tbody>
+<tr><td>两卷全库</td><td>6,243</td><td>2,863</td><td>另有173条待决关系，未计入正式关系。</td></tr>
+<tr><td>专题核心子图</td><td>5</td><td>4</td><td>两位人物、两件作品、一个出版物。两幅局部图中的共有节点只计一次。</td></tr>
+</tbody></table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-label="哈特菲尔德创作超人阿道夫并影响雷诺">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#526a74"/></marker></defs>
+<g stroke="#526a74" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M269 109H219"/><path d="M490 109H540"/></g>
+<g stroke="#a0b9bc"><rect x="25" y="83" width="192" height="52" rx="7" fill="#fff"/><rect x="272" y="83" width="215" height="52" rx="7" fill="#d8e9eb"/><rect x="543" y="83" width="192" height="52" rx="7" fill="#d8e9eb"/></g>
+<g fill="#243c46" text-anchor="middle" font-size="17"><text x="121" y="114">《超人阿道夫》</text><text x="380" y="114">约翰·哈特菲尔德</text><text x="639" y="114">何塞普·雷诺</text></g>
+<g fill="#385866" text-anchor="middle" font-size="15"><text x="245" y="95">创作</text><text x="515" y="95">影响</text><text x="121" y="161">1932年摄影蒙太奇作品</text><text x="639" y="161">西班牙海报设计者</text></g></svg>
+<figcaption>图1　摄影蒙太奇作品与跨国影响关系。图中「影响」起点为人物。第21章 L2524–L2525，第24章 L3742–L3759，第29章 L1875–L1881。</figcaption>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-label="雷诺设计农业宣传海报并编辑新文化">
+<defs><marker id="b" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#526a74"/></marker></defs>
+<g stroke="#526a74" stroke-width="2" fill="none" marker-end="url(#b)"><path d="M250 115L480 66"/><path d="M250 115L480 166"/></g>
+<g stroke="#a0b9bc"><rect x="40" y="89" width="210" height="52" rx="7" fill="#d8e9eb"/><rect x="484" y="40" width="236" height="52" rx="7" fill="#fff"/><rect x="484" y="140" width="236" height="52" rx="7" fill="#ebeee2"/></g>
+<g fill="#243c46" text-anchor="middle" font-size="17"><text x="145" y="121">何塞普·雷诺</text><text x="602" y="72">农业宣传海报（彩图24）</text><text x="602" y="172">《新文化》</text></g>
+<g fill="#385866" text-anchor="middle" font-size="15"><text x="366" y="79">设计</text><text x="366" y="163">编辑</text></g></svg>
+<figcaption>图2　雷诺的作品设计与出版活动。第24章 L3768–L3773、L3760–L3764。两图均按已入库数据绘制。</figcaption>
+</figure>
+<h3>发现实例与证据边界</h3>
+<p>以《超人阿道夫》为入口，可经「创作」回溯哈特菲尔德，再经「影响」找到雷诺，继续定位雷诺的农业宣传海报与《新文化》。这条路径把第21、24、29章的材料连在一起，让读者同时检索技法影响、作品归属和出版活动。第29章还把哈特菲尔德与其他先锋艺术影响并列，提醒读者保留多重影响的解释。</p>
+<p>影响证据指向雷诺的海报设计方法，图2两条边说明其活动范围。现有证据尚不足以判定彩图24直接借用了《超人阿道夫》，也不足以建立师承关系。后续可据此追问这种构图方法如何在雷诺不同类型的海报中表现，并使用作品原件或独立馆藏资料验证。</p>
+<h3>抽检与人工核验记录</h3>
+<p>本报告对4条专题边逐条复核了正式关系记录及其引用位置。全库日志记录20,341条陈述审阅、3,036条关系审阅，登记方法均为 agent。既有纠偏包括重复关系合并、引用位置修正、待决关系保留与转写末尾核对。专题人工抽检由沈潇潇完成，核验日期为2026年12月1日（核验人提供）。核验覆盖专题子图的4条正式关系。核验人确认4条均与对应原文一致，本次抽检未发现需要修正的条目。</p>
+<table><thead><tr><th>人工抽检样本</th><th>核验判据</th><th>结论</th></tr></thead><tbody>
+<tr><td>第21章 L2524–L2525，第24章 L3768–L3773</td><td>对照原件图注，确认作品题名、人物与归属。</td><td>一致</td></tr>
+<tr><td>第24章 L3742–L3759，第29章 L1875–L1881</td><td>确认影响方向，记录OCR异文，区分技法影响与对单件作品的直接借用。</td><td>一致</td></tr>
+<tr><td>第24章 L3760–L3764</td><td>核查《新文化》的题名和雷诺的编辑角色。</td><td>一致</td></tr>
+</tbody></table>
+<p class="source">GitHub 仓库为 <a href="https://github.com/nananajunwannaone-del/-">nananajunwannaone-del/-</a>。仓库为私有，阅卷者需获得访问权限。</p>
+<p class="source">成果统计取自 <code>03-knowledge/graph.json</code>、<code>03-knowledge/relations.json</code> 及图谱内嵌数据。审阅统计取自 <code>03-knowledge/evidence/</code> 下的陈述和关系审阅日志。</p>
+</section>
+</main>
+</html>
